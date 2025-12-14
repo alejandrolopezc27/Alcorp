@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuadro de Mandos Operacional y Financiero - Alcorp S.L.</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #2c3e50;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #1a5276;
+            font-weight: 600;
+        }
+        h1 {
+            border-bottom: 4px solid #2e86c1;
+            padding-bottom: 15px;
+            margin-bottom: 35px;
+            text-align: center;
+            font-size: 2.2em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #5d6d7e;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            border: 1px solid #d5dbdb;
+            padding: 14px 16px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #2e86c1;
+            color: white;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9f9;
+        }
+        .input-cell input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #d5dbdb;
+            border-radius: 6px;
+            text-align: right;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        .input-cell input:focus {
+            border-color: #2e86c1;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(46, 134, 193, 0.2);
+        }
+        .total-row {
+            font-weight: bold;
+            background-color: #e8f4fc;
+            color: #1a5276;
+            font-size: 1.05em;
+        }
+        .section {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 3px solid #aed6f1;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .section-title h2 {
+            margin: 0;
+        }
+        .section-icon {
+            font-size: 1.5em;
+            margin-right: 12px;
+            color: #2e86c1;
+        }
+        .results {
+            background: linear-gradient(135deg, #1a5276 0%, #2e86c1 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 35px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        .results h3 {
+            color: #fff;
+            margin-top: 0;
+            font-size: 1.4em;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .kpi-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 5px solid #85c1e9;
+        }
+        .kpi-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        .kpi-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #fff;
+        }
+        .kpi-unit {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #bdc3c7;
+        }
+        .legal-note {
+            background-color: #f2f4f4;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 0.85em;
+            color: #5d6d7e;
+        }
+        .data-source {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #d5dbdb;
+            color: #5d6d7e;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Cuadro de Mandos Operacional y Financiero</h1>
+        <div class="subtitle">(Base del Cálculo del Coste Total Logístico - CTL)<br>Proyecto Alcorp S.L. • Almacén Frigorífico • Capacidad: 400 Palés</div>
+        
+        <div class="highlight">
+            <strong>⚠️ Nota Metodológica:</strong> Este cuadro de mando calcula el CTL basándose en el cumplimiento normativo RSIF (RD 138/2011) y APQ (RD 656/2017). Los costes reflejan la inversión necesaria para garantizar la cadena de frío (4-8°C) y la protección de un inventario de alto valor (1.250.000 € asegurados).
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="section-icon">🏗️</span>
+                <h2>1. CAPEX - Inversión Inicial en Infraestructura Crítica</h2>
+            </div>
+            <div class="legal-note">
+                <strong>Base Legal:</strong> Cumplimiento integral del RSIF (Redundancia N+1) y APQ (Segregación Física RF-120). Inversión justificada por protección de inventario de 1.250.000 €.
+            </div>
+            <table id="capexTable">
+                <thead>
+                    <tr>
+                        <th>Concepto de Inversión</th>
+                        <th>Valor (€)</th>
+                        <th>Justificación Técnica y Normativa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cámara Frigorífica (220 m²)</strong></td>
+                        <td class="input-cell"><input type="number" id="c1" value="250000" step="1000"></td>
+                        <td class="data-source">Aislamiento 200mm PIR, prevención Frost Heave, barrera de vapor continua. Diseño termodinámico para 4-8°C constante.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instalación Frigorífica + Redundancia N+1</strong></td>
+                        <td class="input-cell"><input type="number" id="c2" value="150000" step="1000"></td>
+                        <td class="data-source">Cumplimiento RSIF (RD 138/2011): sistema industrial con compresor de respaldo, legalización OCA, seguridad operativa continua.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zona APQ (60 m²)</strong></td>
+                        <td class="input-cell"><input type="number" id="c3" value="15000" step="1000"></td>
+                        <td class="data-source">Cumplimiento RD 656/2017: muros cortafuegos RF-120, cubetos retención 110%, ventilación forzada, segregación física absoluta.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Carretilla Retráctil (Cabina Calefactada)</strong></td>
+                        <td class="input-cell"><input type="number" id="c4" value="50000" step="1000"></td>
+                        <td class="data-source">Requisito PRL (Ley 31/1995) - Protección operario frente a estrés térmico. Equipo especializado para trabajo en frío industrial.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estantería Selectiva (400 palés)</strong></td>
+                        <td class="input-cell"><input type="number" id="c5" value="70000" step="1000"></td>
+                        <td class="data-source">Estructura 8m altura, resistencia certificada para frío, accesibilidad total FIFO. Cumple UNE EN 15635.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sistema WMS + Terminales RF</strong></td>
+                        <td class="input-cell"><input type="number" id="c6" value="25000" step="1000"></td>
+                        <td class="data-source">Trazabilidad legal completa: control caducidades, historial térmico, sincronización con sensores. Base del cumplimiento contractual.</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>TOTAL CAPEX</strong></td>
+                        <td id="totalCapex">560.000 €</td>
+                        <td>Inversión inicial en infraestructura de alta especialización para gestión de riesgo.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="section-icon">📅</span>
+                <h2>2. OPEX Anual - Costes Operativos Recurrentes</h2>
+            </div>
+            <div class="legal-note">
+                <strong>Base Legal:</strong> Costes derivados del cumplimiento continuo de RSIF, APQ, PRL y Ley 7/2022. Mantenimiento de cadena de frío 24/7/365.
+            </div>
+            <table id="opexTable">
+                <thead>
+                    <tr>
+                        <th>Concepto Operativo</th>
+                        <th>Valor Anual (€)</th>
+                        <th>Justificación Técnica y Normativa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Amortización CAPEX (10 años)</strong></td>
+                        <td id="amortizationCell">56.000 €</td>
+                        <td class="data-source">Cálculo automático: CAPEX Total / 10 años. Depreciación lineal de infraestructura especializada.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Personal fijo (TAR + administrativo)</strong></td>
+                        <td class="input-cell"><input type="number" id="o2" value="60000" step="1000"></td>
+                        <td class="data-source">Técnico Almacén Responsable (UNE EN 15635), gestión trazabilidad y residuos peligrosos (Ley 7/2022).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alquiler nave (500 m²)</strong></td>
+                        <td class="input-cell"><input type="number" id="o3" value="30000" step="1000"></td>
+                        <td class="data-source">Ubicación estratégica Riba-roja: proximidad Puerto Valencia reduce riesgo térmico en primer tramo logístico.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mantenimiento frigorífico</strong></td>
+                        <td class="input-cell"><input type="number" id="o4" value="15000" step="1000"></td>
+                        <td class="data-source">Contrato mantenedor autorizado RSIF, inspecciones OCA obligatorias, mantenimiento preventivo crítico.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Personal operativo (ajustado PRL)</strong></td>
+                        <td class="input-cell"><input type="number" id="o5" value="45000" step="1000"></td>
+                        <td class="data-source">Productividad ajustada por protocolos de pausas y seguridad en frío (cumplimiento PRL).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consumo eléctrico (refrigeración 24/7)</strong></td>
+                        <td class="input-cell"><input type="number" id="o6" value="30000" step="1000"></td>
+                        <td class="data-source">Tarifa industrial, coste continuo de mantenimiento 4-8°C. Variable crítico del OPEX.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gestión de residuos (APQ + película)</strong></td>
+                        <td class="input-cell"><input type="number" id="o7" value="8000" step="1000"></td>
+                        <td class="data-source">Cumplimiento Ley 7/2022 y RD 656/2017: gestor autorizado, registro cronológico, tratamiento específico.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Seguros (RC + depositario)</strong></td>
+                        <td class="input-cell"><input type="number" id="o8" value="4000" step="1000"></td>
+                        <td class="data-source">Cobertura por responsabilidad civil elevada (depositario profesional Código Comercio) y riesgo termolábil.</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>TOTAL OPEX ANUAL</strong></td>
+                        <td id="totalOpex">248.000 €</td>
+                        <td>Coste recurrente anual para operación conforme a normativa y protección de inventario.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="section-icon">📊</span>
+                <h2>3. KPIs del Coste Total Logístico (CTL)</h2>
+            </div>
+            <div class="results">
+                <h3>🔍 Indicadores Clave de Rentabilidad y Cumplimiento</h3>
+                <div class="kpi-grid">
+                    <div class="kpi-item">
+                        <div class="kpi-label">CAPEX Total</div>
+                        <div class="kpi-value"><span id="capexResult">560.000</span> <span class="kpi-unit">€</span></div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-label">OPEX Anual Total</div>
+                        <div class="kpi-value"><span id="opexResult">248.000</span> <span class="kpi-unit">€/año</span></div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-label">Coste de Posesión por Posición</div>
+                        <div class="kpi-value"><span id="costPerPallet">155,00</span> <span class="kpi-unit">€/Palé</span></div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-label">Coste Operacional por m²</div>
+                        <div class="kpi-value"><span id="costPerM2">496</span> <span class="kpi-unit">€/m²</span></div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-label">Coste de Posesión por Unidad (Cₕ)</div>
+                        <div class="kpi-value"><span id="costPerUnit">6,25</span> <span class="kpi-unit">€/unidad/año</span></div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-label">Valor Anual Consumido (V.A.C.)</div>
+                        <div class="kpi-value">1.250.000 <span class="kpi-unit">€</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="note">
+            <p><strong>Metodología de Cálculo:</strong></p>
+            <ul>
+                <li><strong>Coste por Palé:</strong> [(CAPEX/10) + OPEX] / 400 palés</li>
+                <li><strong>Coste por m²:</strong> [(CAPEX/10) + OPEX] / 500 m²</li>
+                <li><strong>Coste de Posesión (Cₕ):</strong> Valor unitario (25€) × 25% (factor riesgo frío + obsolescencia)</li>
+                <li><strong>Amortización:</strong> CAPEX Total / 10 años (vida útil técnica)</li>
+                <li><strong>V.A.C.:</strong> Valor del inventario asegurado según documento proyecto</li>
+            </ul>
+            <p>Este cuadro de mando forma parte de la Fase 1 - Bloque 3 del Proyecto Alcorp S.L. Todos los valores son editables para simulación de escenarios.</p>
+        </div>
+
+        <div class="footer">
+            Alcorp S.L. • Proyecto de Logística Frigorífica Especializada • Fase 1 - Bloque 3 • Documento Técnico-Financiero
+        </div>
+    </div>
+
+    <script>
+        // Configuración del proyecto
+        const pallets = 400;
+        const areaM2 = 500;
+        const unitValue = 25;
+        const vacValue = 1250000; // Valor Anual Consumido
+        
+        // Elementos del DOM
+        const capexInputs = ['c1','c2','c3','c4','c5','c6'];
+        const opexInputs = ['o2','o3','o4','o5','o6','o7','o8']; // o1 eliminado (amortización automática)
+        const totalCapexElem = document.getElementById('totalCapex');
+        const totalOpexElem = document.getElementById('totalOpex');
+        const amortizationCell = document.getElementById('amortizationCell');
+        const capexResultElem = document.getElementById('capexResult');
+        const opexResultElem = document.getElementById('opexResult');
+        const costPerPalletElem = document.getElementById('costPerPallet');
+        const costPerM2Elem = document.getElementById('costPerM2');
+        const costPerUnitElem = document.getElementById('costPerUnit');
+
+        // Formatear números
+        function formatNumber(num) {
+            return new Intl.NumberFormat('es-ES').format(num);
+        }
+
+        // Calcular todos los valores
+        function calculateAll() {
+            // 1. Calcular CAPEX total
+            let totalCapex = 0;
+            capexInputs.forEach(id => {
+                totalCapex += parseFloat(document.getElementById(id).value) || 0;
+            });
+
+            // 2. Calcular amortización automática (10 años)
+            const amortization = totalCapex / 10;
+            
+            // 3. Calcular OPEX total (incluyendo amortización automática)
+            let totalOpex = amortization; // Iniciar con amortización
+            opexInputs.forEach(id => {
+                totalOpex += parseFloat(document.getElementById(id).value) || 0;
+            });
+
+            // 4. Actualizar valores en la tabla
+            totalCapexElem.textContent = formatNumber(totalCapex) + ' €';
+            amortizationCell.textContent = formatNumber(amortization) + ' €';
+            totalOpexElem.textContent = formatNumber(totalOpex) + ' €';
+
+            // 5. Actualizar KPIs
+            capexResultElem.textContent = formatNumber(totalCapex);
+            opexResultElem.textContent = formatNumber(totalOpex);
+
+            // 6. Calcular indicadores clave
+            // Coste por palé = (Amortización + OPEX restante) / pallets
+            // Pero amortización ya está incluida en totalOpex
+            const costPerPallet = totalOpex / pallets;
+            costPerPalletElem.textContent = costPerPallet.toFixed(2).replace('.', ',');
+
+            // Coste por m² = totalOpex / areaM2
+            const costPerM2 = totalOpex / areaM2;
+            costPerM2Elem.textContent = Math.round(costPerM2);
+
+            // Coste de posesión por unidad (Cₕ) = unitValue * 0.25 (25% anual)
+            const costPerUnit = unitValue * 0.25;
+            costPerUnitElem.textContent = costPerUnit.toFixed(2).replace('.', ',');
+        }
+
+        // Asignar eventos a todos los inputs
+        function attachEvents() {
+            // Inputs CAPEX
+            capexInputs.forEach(id => {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.addEventListener('input', calculateAll);
+                    input.addEventListener('change', calculateAll);
+                }
+            });
+
+            // Inputs OPEX
+            opexInputs.forEach(id => {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.addEventListener('input', calculateAll);
+                    input.addEventListener('change', calculateAll);
+                }
+            });
+        }
+
+        // Inicializar al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            attachEvents();
+            calculateAll(); // Calcular valores iniciales
+        });
+
+        // Permitir teclas para navegación
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                // Restablecer valores por defecto con Ctrl+Escape
+                if (e.ctrlKey) {
+                    if (confirm('¿Restablecer todos los valores a los predeterminados?')) {
+                        document.getElementById('c1').value = 250000;
+                        document.getElementById('c2').value = 150000;
+                        document.getElementById('c3').value = 15000;
+                        document.getElementById('c4').value = 50000;
+                        document.getElementById('c5').value = 70000;
+                        document.getElementById('c6').value = 25000;
+                        document.getElementById('o2').value = 60000;
+                        document.getElementById('o3').value = 30000;
+                        document.getElementById('o4').value = 15000;
+                        document.getElementById('o5').value = 45000;
+                        document.getElementById('o6').value = 30000;
+                        document.getElementById('o7').value = 8000;
+                        document.getElementById('o8').value = 4000;
+                        calculateAll();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
